@@ -17,7 +17,6 @@
 ## Fix made: Changed to "c=range(len(labels)) to "c=labels" so each point is coloured according to its true cluster label. 
 
 
-
 ### 2) Summary of what the corrected demo script now does 
 # The corrected script now correctly: 
 # a) Loads the four numerical features from "demo_data.csv".
@@ -25,3 +24,28 @@
 # c) Applies PCA to standardised data and extracts the two most important principal components - PC1 and PC2.
 # d) Runs K-means clustering on the standardised data to find three clusters.
 # e) Plots the data in the 2D PCA space, colouring each point by its cluster assignment and displaying the centroid of each cluster as a red "X".
+
+
+
+###
+## Task 4 Explanation
+###
+
+## Objective
+# The experiment aimed to investigate how the dispersion (spread) of simulated two-dimensional data affects the area occupied by clusters identified using K-means. 
+
+## Methodology
+# 1) I generated 300 data points around 3 fixed cluster centres using "simulate_data" from the "dataframe_builder" module.
+# 2) I ran the experiment twice: once with a low dispersion "cluster_std=0.5" and once with a high dispersion "cluster_std=2.0".
+# 3) i applied the "kmeans" algorithm from "cluster_maker.algorithms" to assign points to clusters.
+# 4) For each cluster, I used "ConvexHull" from "scipy.spatial" to calculate the area of the smallest convex polygon enclosing the points. We then summed these areas to get the total cluster area.
+
+## Findings
+# The results shown in the generated plot demonstrate a clear positive correlation between data dispersion and cluster area:
+# a) Low Dispersion (std=0.5): The clusters are tight and dense. The convex hulls closely wrap around the centroids, resulting in a small total area. 
+# b) High Dispersion (std=2.0): The data points are spread far apart. The convex hulls expand significantly to enclose the outliers, resulting in a much larger total area.
+
+## Conclusion
+# The dispersion of the underlying data directly determines the spatial footprint of the identified clusters. 
+# K-means will always find clusters, but if the data is highly dispersed, the resulting clusters will occupy a larger area and may begin to overlap, making the separation less distinct. 
+# This highlights the importance of preprocessing (like standardisation) and choosing the right "k" value when clustering real-world data.
